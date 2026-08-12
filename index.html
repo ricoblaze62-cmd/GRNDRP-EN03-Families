@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RP Family Registry</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0b0f19;
+    color: #f5f7fb;
+}
+
+header {
+    background: linear-gradient(135deg, #111827, #172554);
+    padding: 28px 20px;
+    border-bottom: 1px solid #26324a;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.subtitle {
+    color: #9ca3af;
+    margin-top: 7px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px 20px;
+}
+
+/* Stats */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: #111827;
+    border: 1px solid #26324a;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.stat-number {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.stat-title {
+    color: #9ca3af;
+    margin-top: 5px;
+}
+
+.green {
+    color: #22c55e;
+}
+
+.yellow {
+    color: #eab308;
+}
+
+.red {
+    color: #ef4444;
+}
+
+.blue {
+    color: #60a5fa;
+}
+
+/* Search */
+
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.search {
+    flex: 1;
+    min-width: 220px;
+    background: #111827;
+    border: 1px solid #26324a;
+    color: white;
+    padding: 14px 16px;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+}
+
+.search:focus {
+    border-color: #3b82f6;
+}
+
+.filter {
+    background: #111827;
+    color: white;
+    border: 1px solid #26324a;
+    padding: 14px;
+    border-radius: 10px;
+}
+
+/* Families */
+
+.family-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.family-card {
+    background: #111827;
+    border: 1px solid #26324a;
+    border-radius: 15px;
+    padding: 20px;
+    transition: 0.2s;
+}
+
+.family-card:hover {
+    transform: translateY(-3px);
+    border-color: #3b82f6;
+}
+
+.family-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.status-verified {
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+}
+
+.status-unverified {
+    background: rgba(234, 179, 8, 0.12);
+    color: #eab308;
+}
+
+.status-banned {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+}
+
+.info {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.info strong {
+    color: white;
+}
+
+.view-btn {
+    width: 100%;
+    margin-top: 16px;
+    padding: 11px;
+    background: #2563eb;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.view-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Modal */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 100;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal-box {
+    max-width: 650px;
+    margin: 50px auto;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 25px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.modal-title {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.section {
+    margin-top: 22px;
+}
+
+.section h3 {
+    margin-bottom: 10px;
+    color: #60a5fa;
+}
+
+.detail {
+    background: #0b0f19;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+    color: #cbd5e1;
+}
+
+.warning {
+    border-left: 4px solid #eab308;
+}
+
+.ban {
+    border-left: 4px solid #ef4444;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 30px;
+    color: #64748b;
+}
+
+/* Mobile */
+
+@media (max-width: 850px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .family-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .family-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">🏛️ RP Family Registry</div>
+        <div class="subtitle">
+            Official Family Verification & Records
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-number green" id="verifiedCount">0</div>
+            <div class="stat-title">Verified Families</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number yellow" id="unverifiedCount">0</div>
+            <div class="stat-title">Unverified Families</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number red" id="bannedCount">0</div>
+            <div class="stat-title">Banned Families</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number blue" id="totalCount">0</div>
+            <div class="stat-title">Total Families</div>
+        </div>
+    </div>
+
+    <div class="controls">
+
+        <input
+            type="text"
+            id="search"
+            class="search"
+            placeholder="🔎 Search family, leader or deputy..."
+        >
+
+        <select id="filter" class="filter">
+            <option value="all">All Families</option>
+            <option value="verified">Verified</option>
+            <option value="unverified">Unverified</option>
+            <option value="banned">Banned</option>
+        </select>
+
+    </div>
+
+    <div id="familyGrid" class="family-grid"></div>
+
+</main>
+
+<footer>
+    RP Family Registry © 2026
+</footer>
+
+<!-- Modal -->
+
+<div id="modal" class="modal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="closeModal()">×</button>
+
+        <div id="modalContent"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+/*
+====================================================
+ FAMILY DATABASE
+====================================================
+
+Change the information below to your own families.
+
+You can add more families by copying one of these
+objects and changing the information.
+*/
+
+const families = [
+
+    {
+        name: "Phoenix Family",
+        status: "verified",
+
+        leader: "John Doe",
+        leaderDiscord: "john#1234",
+
+        deputy: "Alex Smith",
+        deputyDiscord: "alex#5678",
+
+        verifiedDate: "12 August 2026",
+        unverifiedDate: "—",
+
+        warnings: [
+            "No active warnings"
+        ],
+
+        bannedDate: "—",
+        banDuration: "—",
+        banReason: "—"
+    },
+
+    {
+        name: "Black Dragons",
+        status: "verified",
+
+        leader: "Michael Brown",
+        leaderDiscord: "mike#5555",
+
+        deputy: "Daniel White",
+        deputyDiscord: "daniel#7777",
+
+        verifiedDate: "10 August 2026",
+        unverifiedDate: "5 August 2026",
+
+        warnings: [
+            "Warning issued on 8 August 2026 - Minor RP violation"
+        ],
+
+        bannedDate: "—",
+        banDuration: "—",
+        banReason: "—"
+    },
+
+    {
+        name: "Lost Angels",
+        status: "unverified",
+
+        leader: "Chris Wilson",
+        leaderDiscord: "chris#1111",
+
+        deputy: "Ryan Lee",
+        deputyDiscord: "ryan#2222",
+
+        verifiedDate: "—",
+        unverifiedDate: "12 August 2026",
+
+        warnings: [
+            "Family currently under review"
+        ],
+
+        bannedDate: "—",
+        banDuration: "—",
+        banReason: "—"
+    },
+
+    {
+        name: "Red Wolves",
+        status: "banned",
+
+        leader: "David King",
+        leaderDiscord: "david#3333",
+
+        deputy: "James Fox",
+        deputyDiscord: "james#4444",
+
+        verifiedDate: "1 July 2026",
+        unverifiedDate: "—",
+
+        warnings: [
+            "Multiple rule violations"
+        ],
+
+        bannedDate: "1 August 2026",
+        banDuration: "30 Days",
+        banReason: "Repeated RP rule violations"
+    }
+
+];
+
+
+/*
+====================================================
+ DISPLAY FAMILIES
+====================================================
+*/
+
+function displayFamilies() {
+
+    const grid = document.getElementById("familyGrid");
+
+    const search = document
+        .getElementById("search")
+        .value
+        .toLowerCase();
+
+    const filter = document.getElementById("filter").value;
+
+    grid.innerHTML = "";
+
+    const filtered = families.filter(family => {
+
+        const matchesSearch =
+            family.name.toLowerCase().includes(search) ||
+            family.leader.toLowerCase().includes(search) ||
+            family.deputy.toLowerCase().includes(search);
+
+        const matchesFilter =
+            filter === "all" ||
+            family.status === filter;
+
+        return matchesSearch && matchesFilter;
+    });
+
+    if (filtered.length === 0) {
+
+        grid.innerHTML = `
+            <div style="
+                grid-column: 1/-1;
+                text-align:center;
+                padding:50px;
+                color:#64748b;
+            ">
+                No families found.
+            </div>
+        `;
+
+        return;
+    }
+
+    filtered.forEach((family, index) => {
+
+        let statusText = "";
+        let statusClass = "";
+
+        if (family.status === "verified") {
+            statusText = "✓ VERIFIED";
+            statusClass = "status-verified";
+        }
+
+        if (family.status === "unverified") {
+            statusText = "⚠ UNVERIFIED";
+            statusClass = "status-unverified";
+        }
+
+        if (family.status === "banned") {
+            statusText = "✕ BANNED";
+            statusClass = "status-banned";
+        }
+
+        grid.innerHTML += `
+
+            <div class="family-card">
+
+                <div class="family-name">
+                    ${family.name}
+                </div>
+
+                <div class="status ${statusClass}">
+                    ${statusText}
+                </div>
+
+                <div class="info">
+
+                    <div>
+                        <strong>Leader:</strong>
+                        ${family.leader}
+                    </div>
+
+                    <div>
+                        <strong>Deputy:</strong>
+                        ${family.deputy}
+                    </div>
+
+                    <div>
+                        <strong>Warnings:</strong>
+                        ${family.warnings.length}
+                    </div>
+
+                </div>
+
+                <button
+                    class="view-btn"
+                    onclick="openFamily(${families.indexOf(family)})"
+                >
+                    View Family
+                </button>
+
+            </div>
+        `;
+    });
+
+    updateStats();
+}
+
+
+/*
+====================================================
+ STATISTICS
+====================================================
+*/
+
+function updateStats() {
+
+    const verified =
+        families.filter(f => f.status === "verified").length;
+
+    const unverified =
+        families.filter(f => f.status === "unverified").length;
+
+    const banned =
+        families.filter(f => f.status === "banned").length;
+
+    document.getElementById("verifiedCount").textContent = verified;
+    document.getElementById("unverifiedCount").textContent = unverified;
+    document.getElementById("bannedCount").textContent = banned;
+    document.getElementById("totalCount").textContent = families.length;
+}
+
+
+/*
+====================================================
+ FAMILY PROFILE
+====================================================
+*/
+
+function openFamily(index) {
+
+    const family = families[index];
+
+    let statusText = "";
+
+    if (family.status === "verified") {
+        statusText = `<span class="status status-verified">✓ VERIFIED</span>`;
+    }
+
+    if (family.status === "unverified") {
+        statusText = `<span class="status status-unverified">⚠ UNVERIFIED</span>`;
+    }
+
+    if (family.status === "banned") {
+        statusText = `<span class="status status-banned">✕ BANNED</span>`;
+    }
+
+    let warningsHTML = "";
+
+    family.warnings.forEach(warning => {
+
+        warningsHTML += `
+            <div class="detail warning">
+                ⚠️ ${warning}
+            </div>
+        `;
+
+    });
+
+    document.getElementById("modalContent").innerHTML = `
+
+        <div class="modal-title">
+            ${family.name}
+        </div>
+
+        ${statusText}
+
+        <div class="section">
+
+            <h3>👑 Leadership</h3>
+
+            <div class="detail">
+                <strong>Leader:</strong>
+                ${family.leader}
+            </div>
+
+            <div class="detail">
+                <strong>Leader Discord:</strong>
+                ${family.leaderDiscord}
+            </div>
+
+            <div class="detail">
+                <strong>Deputy:</strong>
+                ${family.deputy}
+            </div>
+
+            <div class="detail">
+                <strong>Deputy Discord:</strong>
+                ${family.deputyDiscord}
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <h3>📅 Family History</h3>
+
+            <div class="detail">
+                <strong>Verified Date:</strong>
+                ${family.verifiedDate}
+            </div>
+
+            <div class="detail">
+                <strong>Unverified Date:</strong>
+                ${family.unverifiedDate}
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <h3>⚠️ Warnings</h3>
+
+            ${warningsHTML}
+
+        </div>
+
+
+        <div class="section">
+
+            <h3>🔴 Ban Information</h3>
+
+            <div class="detail ban">
+                <strong>Banned Date:</strong>
+                ${family.bannedDate}
+            </div>
+
+            <div class="detail ban">
+                <strong>Ban Duration:</strong>
+                ${family.banDuration}
+            </div>
+
+            <div class="detail ban">
+                <strong>Ban Reason:</strong>
+                ${family.banReason}
+            </div>
+
+        </div>
+
+    `;
+
+    document.getElementById("modal").style.display = "block";
+}
+
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+
+/*
+====================================================
+ SEARCH / FILTER
+====================================================
+*/
+
+document
+    .getElementById("search")
+    .addEventListener("input", displayFamilies);
+
+document
+    .getElementById("filter")
+    .addEventListener("change", displayFamilies);
+
+
+/*
+====================================================
+ CLOSE MODAL WHEN CLICKING OUTSIDE
+====================================================
+*/
+
+window.addEventListener("click", function(event) {
+
+    const modal = document.getElementById("modal");
+
+    if (event.target === modal) {
+        closeModal();
+    }
+
+});
+
+
+/*
+====================================================
+ START WEBSITE
+====================================================
+*/
+
+displayFamilies();
+
+</script>
+
+</body>
+</html>
